@@ -1,0 +1,447 @@
+/* ═══════════════════════════════════════════════
+   SafeRoute AI — style.css  (Green Glow Design System)
+   Bold · Modern · Futuristic
+═══════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700;900&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+  /* Green Glow Palette */
+  --green:        #00ff9f;
+  --green-mid:    #22c55e;
+  --green-dim:    #16a34a;
+  --green-soft:   rgba(0,255,159,0.15);
+  --green-glow:   rgba(0,255,159,0.35);
+  --green-border: rgba(0,255,159,0.25);
+
+  /* Legacy teal kept for map compatibility */
+  --teal:        #00C9A7;
+  --teal-bright: #00ff9f;
+  --teal-dim:    #009e84;
+  --accent:      #00ff9f;
+  --purple:      #6366f1;
+  --danger:      #ef4444;
+  --safe:        #00ff9f;
+  --warn:        #f59e0b;
+
+  /* Backgrounds */
+  --bg:          #020617;
+  --bg-2:        #041a12;
+  --surface:     #0a1628;
+  --card:        #0f1f14;
+  --border:      #1a2e1a;
+  --border-soft: rgba(0,255,159,0.1);
+
+  /* Text */
+  --text:        #f1f5f9;
+  --text-sub:    #cbd5e1;
+  --text-muted:  #94a3b8;
+  --text-dim:    #475569;
+
+  --glass:        rgba(4,26,18,0.75);
+  --glass-border: rgba(0,255,159,0.12);
+
+  --font: 'Roboto', 'Inter', 'Calibri', sans-serif;
+
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+
+  --shadow-sm:    0 1px 3px rgba(0,0,0,0.5);
+  --shadow-md:    0 4px 24px rgba(0,0,0,0.6);
+  --shadow-lg:    0 8px 48px rgba(0,0,0,0.7);
+  --shadow-green: 0 0 24px rgba(0,255,159,0.2);
+  --shadow-teal:  0 4px 24px rgba(0,255,159,0.2);
+
+  --ease:        cubic-bezier(0.4,0,0.2,1);
+  --ease-spring: cubic-bezier(0.34,1.56,0.64,1);
+  --transition:  0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--green-border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--green-mid); }
+
+/* ── Selection ── */
+::selection { background: rgba(0,255,159,0.2); color: var(--text); }
+
+/* ══════════════════════════════════════════
+   TYPOGRAPHY SYSTEM
+══════════════════════════════════════════ */
+body {
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1 {
+  font-family: var(--font);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text);
+}
+h2 {
+  font-family: var(--font);
+  font-size: clamp(1.15rem, 3vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text);
+}
+h3 {
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-sub);
+}
+p {
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+label, .label {
+  font-family: var(--font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+small {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* ══════════════════════════════════════════
+   SPLASH SCREEN — GREEN GLOW
+══════════════════════════════════════════ */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #020617 0%, #041a12 50%, #020617 100%);
+}
+
+/* Animated dark-green gradient bg */
+#splash::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background:
+    radial-gradient(ellipse 55% 45% at 30% 40%, rgba(0,255,159,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 40% at 70% 60%, rgba(34,197,94,0.05) 0%, transparent 55%),
+    radial-gradient(ellipse 35% 30% at 50% 20%, rgba(0,255,159,0.04) 0%, transparent 50%);
+  animation: splashBgDrift 7s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.splash-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Glitter canvas sits behind content */
+#splash-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.splash-logo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  animation: splashFadeUp 0.7s var(--ease) 0.1s both;
+}
+
+.splash-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(0,255,159,0.15), rgba(34,197,94,0.08));
+  border: 1px solid var(--green-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  box-shadow: 0 0 0 1px rgba(0,255,159,0.2), 0 0 40px rgba(0,255,159,0.25), 0 8px 32px rgba(0,0,0,0.5);
+  animation: splashIconPulse 2.5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.splash-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Letter-by-letter reveal via spans injected by JS */
+.splash-text h1 {
+  font-family: var(--font);
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--green);
+  text-shadow: 0 0 30px rgba(0,255,159,0.6), 0 0 60px rgba(0,255,159,0.3);
+  animation: splashGlow 2.5s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+.splash-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: letterReveal 0.4s var(--ease-spring) forwards;
+}
+
+.splash-text p {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: rgba(0,255,159,0.5);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0;
+  animation: splashFadeUp 0.6s var(--ease) 1.2s both;
+}
+
+/* Loading bar */
+.splash-progress {
+  width: 200px;
+  height: 3px;
+  background: rgba(0,255,159,0.08);
+  border-radius: 99px;
+  overflow: hidden;
+  animation: splashFadeUp 0.5s var(--ease) 0.4s both;
+}
+.splash-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--green-dim), var(--green), #7fff00, var(--green));
+  background-size: 200% 100%;
+  border-radius: 99px;
+  animation: splashProgressFill 2s var(--ease) 0.5s forwards, shimmerBar 1.5s linear 0.5s infinite;
+  box-shadow: 0 0 12px rgba(0,255,159,0.6);
+}
+
+/* Exit */
+#splash.hide {
+  animation: splashExit 0.6s var(--ease) forwards;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════════
+   CURSOR GLOW
+══════════════════════════════════════════ */
+#cursor-glow {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,255,159,0.04) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: left 0.08s linear, top 0.08s linear;
+}
+
+/* ══════════════════════════════════════════
+   GLASS CARD
+══════════════════════════════════════════ */
+.glass-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(0,255,159,0.05);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.glass-card:hover {
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 40px rgba(0,255,159,0.08), inset 0 1px 0 rgba(0,255,159,0.08);
+}
+
+/* ══════════════════════════════════════════
+   GRADIENT TEXT
+══════════════════════════════════════════ */
+.gradient-text {
+  background: linear-gradient(135deg, var(--green) 0%, #7fff00 50%, var(--green-mid) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ══════════════════════════════════════════
+   BUTTONS — Green Glow
+══════════════════════════════════════════ */
+.btn-gradient {
+  background: linear-gradient(135deg, var(--green-mid) 0%, var(--green) 100%) !important;
+  color: #020617 !important;
+  font-family: var(--font) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  border: none !important;
+  box-shadow: 0 4px 20px rgba(0,255,159,0.3), 0 0 0 1px rgba(0,255,159,0.2) !important;
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition) !important;
+  position: relative;
+  overflow: hidden;
+}
+.btn-gradient::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+.btn-gradient:hover::after { transform: translateX(100%); }
+.btn-gradient:hover {
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow: 0 8px 32px rgba(0,255,159,0.5), 0 0 0 1px rgba(0,255,159,0.4) !important;
+  filter: brightness(1.08) !important;
+}
+.btn-gradient:active { transform: scale(0.97) !important; }
+
+/* ══════════════════════════════════════════
+   INPUTS
+══════════════════════════════════════════ */
+.input-glow:focus {
+  border-color: var(--green) !important;
+  box-shadow: 0 0 0 3px rgba(0,255,159,0.12) !important;
+  outline: none !important;
+}
+
+/* ══════════════════════════════════════════
+   PROFILE CARDS
+══════════════════════════════════════════ */
+.profile-card-enhanced {
+  background: var(--surface) !important;
+  border: 1px solid var(--border-soft) !important;
+  border-radius: var(--radius-lg) !important;
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition) !important;
+}
+.profile-card-enhanced:hover {
+  border-color: rgba(0,255,159,0.25) !important;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.4), 0 0 20px rgba(0,255,159,0.06) !important;
+  transform: translateY(-2px) !important;
+}
+.profile-card-enhanced.emergency:hover {
+  border-color: rgba(239,68,68,0.3) !important;
+  box-shadow: 0 4px 32px rgba(239,68,68,0.1) !important;
+}
+
+/* ══════════════════════════════════════════
+   SOS BUTTON
+══════════════════════════════════════════ */
+.sos-enhanced {
+  background: linear-gradient(135deg, #ef4444, #f87171) !important;
+  box-shadow: 0 4px 24px rgba(239,68,68,0.4) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+.sos-enhanced:hover {
+  transform: scale(1.06) !important;
+  box-shadow: 0 8px 36px rgba(239,68,68,0.55) !important;
+}
+
+/* ══════════════════════════════════════════
+   PANEL LABEL
+══════════════════════════════════════════ */
+.panel-label-animated {
+  font-family: var(--font);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+  position: relative;
+  display: inline-block;
+  text-shadow: 0 0 12px rgba(0,255,159,0.4);
+}
+.panel-label-animated::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--green), transparent);
+  animation: underlineSweep 1s var(--ease) forwards;
+}
+
+/* ══════════════════════════════════════════
+   NAV BADGE
+══════════════════════════════════════════ */
+.nav-badge-glow {
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.nav-badge-glow:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(0,255,159,0.5);
+}
+
+/* ══════════════════════════════════════════
+   TOPBAR
+══════════════════════════════════════════ */
+.topbar-glass {
+  background: rgba(2,6,23,0.9) !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+  border-bottom: 1px solid rgba(0,255,159,0.1) !important;
+  box-shadow: 0 1px 0 rgba(0,255,159,0.06), 0 4px 20px rgba(0,0,0,0.4) !important;
+}
+
+/* ══════════════════════════════════════════
+   HOVER GLOW BORDER (moving green light)
+══════════════════════════════════════════ */
+.glow-border {
+  position: relative;
+}
+.glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--angle, 0deg), transparent 20%, var(--green) 40%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: -1;
+  animation: rotateBorder 3s linear infinite;
+}
+.glow-border:hover::before { opacity: 1; }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .splash-text h1 { font-size: 1.6rem; }
+  .splash-icon { width: 56px; height: 56px; font-size: 28px; }
+  .splash-progress { width: 150px; }
+}

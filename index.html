@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeRoute AI — Login</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="animations.css"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body {
+      font-family: 'Calibri', 'Roboto', 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg); overflow: hidden;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .bg {
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% -5%, rgba(0,255,159,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 85%, rgba(34,197,94,0.04) 0%, transparent 60%),
+        linear-gradient(180deg, #020617 0%, #041a12 50%, #020617 100%);
+    }
+
+    #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    /* ── Card ── */
+    .card {
+      position: relative; z-index: 1;
+      width: min(420px, 92vw);
+      padding: 44px 38px 38px;
+      background: rgba(15,23,42,0.78);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px;
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 8px 48px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06);
+      animation: slideUp 0.6s cubic-bezier(0.22,1,0.36,1) forwards;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .card::before {
+      content: ''; position: absolute; inset: -1px; border-radius: 21px;
+      background: linear-gradient(135deg, rgba(0,255,159,0.3), rgba(34,197,94,0.2), rgba(0,255,159,0.25));
+      background-size: 300% 300%;
+      animation: borderGlow 8s ease infinite;
+      z-index: -1;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude; -webkit-mask-composite: destination-out; padding: 1px;
+    }
+
+    /* ── Logo ── */
+    .logo { display: flex; align-items: center; gap: 14px; margin-bottom: 30px; }
+    .logo-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(0,255,159,0.2), rgba(34,197,94,0.1));
+      border: 1px solid rgba(0,255,159,0.3);
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+      box-shadow: 0 0 0 1px rgba(0,255,159,0.2), 0 4px 20px rgba(0,255,159,0.2);
+      animation: iconPulse 3s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    .logo-text h1 {
+      font-family: 'Roboto', 'Inter', 'Calibri', sans-serif;
+      font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em;
+      color: var(--green);
+      -webkit-text-fill-color: var(--green);
+      text-shadow: 0 0 12px rgba(0,255,159,0.4);
+    }
+    .logo-text span {
+      font-size: 0.7rem; font-weight: 400; color: var(--text-dim);
+      display: block; margin-top: 1px; letter-spacing: 0.03em;
+    }
+
+    /* ── Page heading ── */
+    .card-heading { margin-bottom: 22px; }
+    .card-heading h2 {
+      font-family: 'Calibri', 'Roboto', 'Inter', sans-serif;
+      font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em;
+      color: var(--text); margin-bottom: 5px;
+    }
+    .card-heading p {
+      font-size: 0.82rem; color: var(--text-muted); line-height: 1.6;
+    }
+
+    /* ── Floating label inputs ── */
+    .field { position: relative; margin-bottom: 14px; }
+    .field svg {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; color: var(--text-dim);
+      pointer-events: none; transition: color var(--transition); z-index: 1;
+    }
+    .field input {
+      width: 100%; padding: 16px 14px 6px 42px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 10px;
+      color: var(--text);
+      font-family: 'Calibri', 'Roboto', 'Inter', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+    .field input:hover:not(:focus) { background: rgba(255,255,255,0.055); }
+    .field label {
+      position: absolute; left: 42px; top: 50%; transform: translateY(-50%);
+      font-size: 0.85rem; color: var(--text-dim);
+      pointer-events: none; transition: all 0.22s var(--ease);
+      font-family: 'Calibri', 'Roboto', 'Inter', sans-serif; font-weight: 400;
+    }
+    .field input:focus, .field input:not(:placeholder-shown) { padding-top: 20px; padding-bottom: 4px; }
+    .field input:focus ~ label, .field input:not(:placeholder-shown) ~ label {
+      top: 10px; transform: none; font-size: 0.65rem; color: var(--green); font-weight: 600;
+    }
+    .field input:focus {
+      border-color: rgba(0,255,159,0.5);
+      box-shadow: 0 0 0 3px rgba(0,255,159,0.1);
+    }
+    .field input:focus ~ svg { color: var(--green); }
+
+    /* ── Buttons ── */
+    .btn {
+      width: 100%; padding: 13px; border: none; border-radius: 10px;
+      font-family: 'Calibri', 'Roboto', 'Inter', sans-serif;
+      font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; position: relative; overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+      margin-top: 8px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      letter-spacing: 0.01em;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e 0%, #00ff9f 100%);
+      color: #020617;
+      font-weight: 700;
+      box-shadow: 0 4px 20px rgba(0,255,159,0.3), 0 0 0 1px rgba(0,255,159,0.2);
+      position: relative; overflow: hidden;
+    }
+    .btn-primary::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+      transform: translateX(-100%); transition: transform 0.5s ease;
+    }
+    .btn-primary:hover::after { transform: translateX(100%); }
+    .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 32px rgba(0,255,159,0.5), 0 0 0 1px rgba(0,255,159,0.4); filter: brightness(1.06); }
+    .btn-primary:active { transform: scale(0.97) !important; }
+
+    .btn-secondary {
+      background: rgba(0,255,159,0.04); color: var(--text-muted);
+      border: 1px solid rgba(0,255,159,0.12);
+    }
+    .btn-secondary:hover {
+      transform: translateY(-2px) scale(1.01);
+      background: rgba(0,255,159,0.08);
+      border-color: rgba(0,255,159,0.35);
+      color: var(--green);
+      box-shadow: 0 4px 20px rgba(0,255,159,0.12);
+    }
+    .btn:active { transform: scale(0.97) !important; }
+
+    .spinner {
+      width: 15px; height: 15px;
+      border: 2px solid rgba(255,255,255,0.2); border-top-color: #fff;
+      border-radius: 50%; animation: spin 0.7s linear infinite; display: none;
+    }
+
+    /* ── Status ── */
+    #status {
+      margin-top: 16px; font-size: 0.78rem; text-align: center;
+      color: var(--text-dim); min-height: 18px;
+      transition: all 0.3s ease;
+      font-family: 'Calibri', 'Roboto', 'Inter', sans-serif; font-weight: 400;
+    }
+    #status.success { color: #00ff9f; text-shadow: 0 0 8px rgba(0,255,159,0.4); }
+    #status.error   { color: var(--danger); }
+
+    /* ── Divider ── */
+    .divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 18px 0 4px; color: var(--text-dim); font-size: 0.72rem;
+      font-family: 'Calibri', 'Roboto', 'Inter', sans-serif;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px; background: rgba(0,255,159,0.08);
+    }
+
+    @media (max-width: 480px) { .card { padding: 32px 22px 26px; } }
+  </style>
+</head>
+<body>
+
+  <!-- ══ SPLASH SCREEN ══ -->
+  <div id="splash">
+    <canvas id="splash-canvas"></canvas>
+    <div class="splash-content">
+      <div class="splash-logo">
+        <div class="splash-icon">🛡️</div>
+        <div class="splash-text">
+          <h1 id="splash-title"></h1>
+          <p>Navigate safely, always</p>
+        </div>
+      </div>
+      <div class="splash-progress">
+        <div class="splash-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cursor-glow"></div>
+  <div class="bg"></div>
+  <canvas id="particles"></canvas>
+
+  <div class="card">
+    <div class="logo">
+      <div class="logo-icon">🛡️</div>
+      <div class="logo-text">
+        <h1>SafeRoute AI</h1>
+        <span>Navigate safely, always</span>
+      </div>
+    </div>
+
+    <div class="card-heading">
+      <h2>Welcome back</h2>
+      <p>Sign in to your account or create a new one</p>
+    </div>
+
+    <!-- Email -->
+    <div class="field">
+      <input type="email" id="u-email" placeholder=" " autocomplete="email"/>
+      <label for="u-email">Email address</label>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+      </svg>
+    </div>
+
+    <!-- Password -->
+    <div class="field">
+      <input type="password" id="u-pass" placeholder=" " autocomplete="current-password"/>
+      <label for="u-pass">Password</label>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+      </svg>
+    </div>
+
+    <button class="btn btn-primary" id="btn-login" onclick="handleLogin()">
+      <span class="spinner" id="spin-login"></span>
+      <span id="lbl-login">Sign In</span>
+    </button>
+
+    <div class="divider">or</div>
+
+    <button class="btn btn-secondary" id="btn-signup" onclick="handleSignUp()">
+      <span class="spinner" id="spin-signup"></span>
+      <span id="lbl-signup">Create Account</span>
+    </button>
+
+    <div id="status">Checking connection…</div>
+  </div>
+
+  <script>
+    /* ── Splash dismiss ── */
+    (function() {
+      setTimeout(function() {
+        const splash = document.getElementById('splash');
+        splash.classList.add('hide');
+        setTimeout(() => { splash.style.display = 'none'; }, 650);
+      }, 2800);
+    })();
+
+    /* ── Cursor glow ── */
+    (function() {
+      const glow = document.getElementById('cursor-glow');
+      document.addEventListener('mousemove', function(e) {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top  = e.clientY + 'px';
+      });
+    })();
+
+    /* ── Card subtle tilt ── */
+    (function() {
+      const card = document.querySelector('.card');
+      card.addEventListener('mousemove', function(e) {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top)  / r.height - 0.5;
+        card.style.transform = `perspective(900px) rotateY(${x * 4}deg) rotateX(${-y * 4}deg)`;
+      });
+      card.addEventListener('mouseleave', function() { card.style.transform = ''; });
+    })();
+
+    /* ── Splash: letter-by-letter reveal + glitter ── */
+    (function() {
+      const title = document.getElementById('splash-title');
+      const text = 'SafeRoute AI 🛡️';
+      let i = 0;
+      function nextLetter() {
+        if (i >= text.length) return;
+        const span = document.createElement('span');
+        span.className = 'splash-letter';
+        span.textContent = text[i] === ' ' ? '\u00A0' : text[i];
+        span.style.animationDelay = '0ms';
+        title.appendChild(span);
+        i++;
+        setTimeout(nextLetter, i < 10 ? 80 : 60);
+      }
+      setTimeout(nextLetter, 200);
+
+      /* Glitter canvas */
+      const sc = document.getElementById('splash-canvas');
+      const sctx = sc.getContext('2d');
+      sc.width = innerWidth; sc.height = innerHeight;
+      const glitters = [];
+      function spawnGlitter() {
+        const cx = innerWidth / 2, cy = innerHeight / 2;
+        glitters.push({
+          x: cx + (Math.random() - 0.5) * 340,
+          y: cy + (Math.random() - 0.5) * 80,
+          r: Math.random() * 2.5 + 0.5,
+          a: 1, va: -(Math.random() * 0.025 + 0.01),
+          vy: -(Math.random() * 0.6 + 0.2),
+          vx: (Math.random() - 0.5) * 0.5
+        });
+      }
+      function drawGlitter() {
+        sctx.clearRect(0, 0, sc.width, sc.height);
+        if (Math.random() < 0.35) spawnGlitter();
+        for (let j = glitters.length - 1; j >= 0; j--) {
+          const g = glitters[j];
+          g.x += g.vx; g.y += g.vy; g.a += g.va;
+          if (g.a <= 0) { glitters.splice(j, 1); continue; }
+          sctx.beginPath();
+          sctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+          sctx.fillStyle = `rgba(0,255,159,${g.a})`;
+          sctx.shadowBlur = 6;
+          sctx.shadowColor = '#00ff9f';
+          sctx.fill();
+          sctx.shadowBlur = 0;
+        }
+        requestAnimationFrame(drawGlitter);
+      }
+      drawGlitter();
+    })();
+
+    /* ── Background particles (green) ── */
+    (function() {
+      const c = document.getElementById('particles');
+      const ctx = c.getContext('2d');
+      let W, H, pts;
+      function resize() {
+        W = c.width = innerWidth; H = c.height = innerHeight;
+        pts = Array.from({ length: 40 }, () => ({
+          x: Math.random() * W, y: Math.random() * H,
+          r: Math.random() * 1.2 + 0.3,
+          vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+          a: Math.random() * 0.4 + 0.1
+        }));
+      }
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        pts.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+          if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(0,255,159,${p.a * 0.35})`; ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      resize(); draw();
+      window.addEventListener('resize', resize);
+    })();
+
+    /* ── Ripple on buttons ── */
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const r = document.createElement('span');
+        r.className = 'ripple';
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+        btn.appendChild(r);
+        r.addEventListener('animationend', () => r.remove());
+      });
+    });
+
+    /* ── Spinner helpers ── */
+    function setLoading(btnId, spinId, lblId, loading) {
+      document.getElementById(btnId).disabled = loading;
+      document.getElementById(spinId).style.display = loading ? 'block' : 'none';
+      document.getElementById(lblId).style.opacity = loading ? '0.5' : '1';
+    }
+
+    /* ══════════════════════════════════════
+       ORIGINAL JS LOGIC — UNCHANGED BELOW
+    ══════════════════════════════════════ */
+    const S_URL = "https://nxxwmgifxbarwkpmhuyd.supabase.co";
+    const S_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im54eHdtZ2lmeGJhcndrcG1odXlkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2ODA3NzcsImV4cCI6MjA5MDI1Njc3N30.-b9Yvcfjt1kCYObV6R5KGp8RLkWQrtZA27TFLQnFcCk";
+    const sb = supabase.createClient(S_URL, S_KEY);
+
+    window.onload = async function() {
+      await sb.auth.signOut();
+      document.getElementById('status').innerHTML = "🟢 Ready — Sign up or log in";
+    };
+
+    async function redirectBasedOnProfile(userId) {
+      const { data } = await sb.from('profiles').select('full_name').eq('id', userId).single();
+      if (data && data.full_name) {
+        window.location.href = 'map.html';
+      } else {
+        window.location.href = 'profile.html';
+      }
+    }
+
+    async function handleSignUp() {
+      const email = document.getElementById('u-email').value.trim();
+      const password = document.getElementById('u-pass').value;
+      if (!email || !password) { setStatus('❌ Enter email and password', 'red'); return; }
+
+      setLoading('btn-signup', 'spin-signup', 'lbl-signup', true);
+      setStatus('⏳ Creating account...');
+      const { data, error } = await sb.auth.signUp({ email, password });
+      setLoading('btn-signup', 'spin-signup', 'lbl-signup', false);
+      if (error) { setStatus('❌ ' + error.message, 'red'); return; }
+
+      setStatus('✅ Account created! Setting up your profile...');
+      setTimeout(() => { window.location.href = 'profile.html'; }, 800);
+    }
+
+    async function handleLogin() {
+      const email = document.getElementById('u-email').value.trim();
+      const password = document.getElementById('u-pass').value;
+      if (!email || !password) { setStatus('❌ Enter email and password', 'red'); return; }
+
+      setLoading('btn-login', 'spin-login', 'lbl-login', true);
+      setStatus('⏳ Logging in...');
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      setLoading('btn-login', 'spin-login', 'lbl-login', false);
+      if (error) { setStatus('❌ ' + error.message, 'red'); return; }
+
+      setStatus('✅ Welcome back! Loading...');
+      await redirectBasedOnProfile(data.user.id);
+    }
+
+    function setStatus(msg, color) {
+      const el = document.getElementById('status');
+      el.className = '';
+      void el.offsetWidth;
+      el.innerHTML = msg;
+      el.className = color === 'red' ? 'error animate' : msg.startsWith('✅') ? 'success animate' : 'animate';
+      if (color === 'red') {
+        document.querySelector('.card').classList.add('shake');
+        setTimeout(() => document.querySelector('.card').classList.remove('shake'), 400);
+      }
+    }
+  </script>
+</body>
+</html>
